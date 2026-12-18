@@ -1,0 +1,5 @@
+installed/
+dist/
+local_state.json
+__pycache__/
+*.pyc
