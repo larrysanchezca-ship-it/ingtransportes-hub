@@ -2,8 +2,8 @@
   "hub_name": "IngTransportes Hub",
   "repository": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub",
   "schema_version": 1,
-  "latest_tag": "v1.2.0",
-  "generated_at": "2026-12-18T05:47:01Z",
+  "latest_tag": "v1.3.0",
+  "generated_at": "2026-12-18T05:53:57Z",
   "apps": [
     {
       "id": "calculator",
@@ -20,12 +20,12 @@
       "id": "notepad",
       "name": "IngTransportes Notes",
       "description": "Editor de texto ligero con menú Archivo, guardado rápido y barra de estado.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "entry_point": "notepad_app.py",
-      "zip_filename": "notepad_v1.0.0.zip",
-      "url": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub/releases/download/v1.0.0/notepad_v1.0.0.zip",
-      "sha256": "712923455faba2b647922d4903dc6f0b28bfc1a673fbdc3acedfd50d99316cb7",
-      "size_bytes": 2177
+      "zip_filename": "notepad_v1.1.0.zip",
+      "url": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub/releases/download/v1.3.0/notepad_v1.1.0.zip",
+      "sha256": "fb8187bcc20a53eec6a0f0d6276655ae8913d64d22945235104425b0b23b3ad7",
+      "size_bytes": 4151
     },
     {
       "id": "paint",
