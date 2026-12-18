@@ -2,8 +2,8 @@
   "hub_name": "IngTransportes Hub",
   "repository": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub",
   "schema_version": 1,
-  "latest_tag": "v1.0.0",
-  "generated_at": "2026-12-18T04:44:48Z",
+  "latest_tag": "v1.1.0",
+  "generated_at": "2026-12-18T05:03:56Z",
   "apps": [
     {
       "id": "notepad",
@@ -20,12 +20,12 @@
       "id": "paint",
       "name": "IngTransportes Paint",
       "description": "Lienzo de dibujo a mano alzada con 6 colores básicos, grosor y borrador.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "entry_point": "paint_app.py",
-      "zip_filename": "paint_v1.0.0.zip",
-      "url": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub/releases/download/v1.0.0/paint_v1.0.0.zip",
-      "sha256": "eb85c46ac327c2ce3f9591c5b8a9412d73d5e879b07ed9f54c8b09967408f3c3",
-      "size_bytes": 2145
+      "zip_filename": "paint_v1.1.0.zip",
+      "url": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub/releases/download/v1.1.0/paint_v1.1.0.zip",
+      "sha256": "2e902ba51a730b32e4d3b5379b394a060f0e619a5af231f69ea66789a99ec7b7",
+      "size_bytes": 4356
     }
   ]
 }
