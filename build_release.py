@@ -38,6 +38,11 @@ APP_CATALOG: dict[str, dict[str, str]] = {
         "name": "IngTransportes Paint",
         "description": "Lienzo de dibujo a mano alzada con 6 colores básicos, grosor y borrador.",
     },
+    "calculator_app.py": {
+        "id": "calculator",
+        "name": "IngTransportes Calculator",
+        "description": "Calculadora aritmética con soporte de teclado, paréntesis y evaluación segura.",
+    },
 }
 
 

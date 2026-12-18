@@ -2,9 +2,20 @@
   "hub_name": "IngTransportes Hub",
   "repository": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub",
   "schema_version": 1,
-  "latest_tag": "v1.1.0",
-  "generated_at": "2026-12-18T05:03:56Z",
+  "latest_tag": "v1.2.0",
+  "generated_at": "2026-12-18T05:47:01Z",
   "apps": [
+    {
+      "id": "calculator",
+      "name": "IngTransportes Calculator",
+      "description": "Calculadora aritmética con soporte de teclado, paréntesis y evaluación segura.",
+      "version": "1.0.0",
+      "entry_point": "calculator_app.py",
+      "zip_filename": "calculator_v1.0.0.zip",
+      "url": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub/releases/download/v1.2.0/calculator_v1.0.0.zip",
+      "sha256": "e0e8bf2316ec722e03bc5b8151842e63732818ebaee3a49b2ac29ddcaf914b64",
+      "size_bytes": 2710
+    },
     {
       "id": "notepad",
       "name": "IngTransportes Notes",
