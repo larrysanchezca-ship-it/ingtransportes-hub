@@ -157,7 +157,7 @@ class IngTransportesHubApp:
 
     def _configure_styles(self) -> None:
         self.root.title("IngTransportes Hub")
-        self.root.geometry("840x620")
+        self.root.geometry("860x700")
         self.root.minsize(700, 480)
         self.root.configure(bg=COLORS["bg"])
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -282,6 +282,10 @@ class IngTransportesHubApp:
         self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
+        self.root.bind_all("<MouseWheel>", self._on_mousewheel)
+        self.root.bind_all("<Button-4>", lambda _e: self.canvas.yview_scroll(-1, "units"))
+        self.root.bind_all("<Button-5>", lambda _e: self.canvas.yview_scroll(1, "units"))
+
         # Pie de ventana
         footer = tk.Frame(self.root, bg=COLORS["header"], padx=24, pady=8)
         footer.pack(side=tk.BOTTOM, fill=tk.X)
@@ -292,6 +296,12 @@ class IngTransportesHubApp:
             fg=COLORS["text_muted"],
             font=("Segoe UI", 8),
         ).pack(side=tk.LEFT)
+
+    def _on_mousewheel(self, event: tk.Event) -> None:
+        if self._closing:
+            return
+        delta = -1 if event.delta > 0 else 1
+        self.canvas.yview_scroll(delta, "units")
 
     # --------------------------------------------------------------------------
     # ESTADO LOCAL
@@ -353,14 +363,7 @@ class IngTransportesHubApp:
                 mode_key = "local"
                 status_text = "Modo local (leyendo manifest.json y dist/)"
             else:
-                url = build_cache_busted_url(MANIFEST_URL)
-                req = urllib.request.Request(
-                    url,
-                    headers={"User-Agent": USER_AGENT, "Cache-Control": "no-cache"},
-                )
-                with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as response:
-                    raw_bytes = response.read()
-                manifest_data = json.loads(raw_bytes.decode("utf-8"))
+                manifest_data = self._fetch_remote_manifest()
                 mode_key = "online"
                 status_text = "En línea (conectado a GitHub)"
 
@@ -376,6 +379,42 @@ class IngTransportesHubApp:
             self._safe_ui(self._on_manifest_success, parsed_manifest, mode_key, status_text)
         except (OSError, urllib.error.URLError, json.JSONDecodeError, ValueError) as exc:
             self._safe_ui(self._on_manifest_error, str(exc))
+
+    def _fetch_remote_manifest(self) -> dict:
+        """Obtiene manifest.json evitando el caché de 5 min del CDN de raw.githubusercontent."""
+        api_url = self._derive_github_api_url(MANIFEST_URL)
+        if api_url:
+            try:
+                req = urllib.request.Request(
+                    build_cache_busted_url(api_url),
+                    headers={
+                        "User-Agent": USER_AGENT,
+                        "Accept": "application/vnd.github.raw+json",
+                        "Cache-Control": "no-cache",
+                    },
+                )
+                with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as response:
+                    return json.loads(response.read().decode("utf-8"))
+            except (OSError, urllib.error.URLError, json.JSONDecodeError):
+                pass
+
+        req = urllib.request.Request(
+            build_cache_busted_url(MANIFEST_URL),
+            headers={"User-Agent": USER_AGENT, "Cache-Control": "no-cache"},
+        )
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    @staticmethod
+    def _derive_github_api_url(raw_url: str) -> str | None:
+        prefix = "https://raw.githubusercontent.com/"
+        if not raw_url.startswith(prefix):
+            return None
+        parts = raw_url[len(prefix):].split("/", 3)
+        if len(parts) < 4:
+            return None
+        owner, repo, branch, file_path = parts
+        return f"https://api.github.com/repos/{owner}/{repo}/contents/{file_path}?ref={branch}"
 
     def _read_local_manifest(self) -> dict:
         candidates = [BASE_DIR / "manifest.json", DIST_DIR / "manifest.json"]
