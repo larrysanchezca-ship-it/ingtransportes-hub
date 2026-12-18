@@ -2,9 +2,20 @@
   "hub_name": "IngTransportes Hub",
   "repository": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub",
   "schema_version": 1,
-  "latest_tag": "v1.3.0",
-  "generated_at": "2026-12-18T05:53:57Z",
+  "latest_tag": "v1.4.0",
+  "generated_at": "2026-12-18T05:55:54Z",
   "apps": [
+    {
+      "id": "cad",
+      "name": "IngTransportes CAD",
+      "description": "Dibujo técnico 2D con grilla, snap, modo ortogonal, cotas y exportación SVG/DXF.",
+      "version": "1.0.0",
+      "entry_point": "cad_app.py",
+      "zip_filename": "cad_v1.0.0.zip",
+      "url": "https://github.com/larrysanchezca-ship-it/ingtransportes-hub/releases/download/v1.4.0/cad_v1.0.0.zip",
+      "sha256": "b3d28f49c8b9e8365aec0c06ef8e6d96febfa2205d20b13d219b16aaf8eb7e1b",
+      "size_bytes": 5272
+    },
     {
       "id": "calculator",
       "name": "IngTransportes Calculator",

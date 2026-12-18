@@ -43,6 +43,11 @@ APP_CATALOG: dict[str, dict[str, str]] = {
         "name": "IngTransportes Calculator",
         "description": "Calculadora aritmética con soporte de teclado, paréntesis y evaluación segura.",
     },
+    "cad_app.py": {
+        "id": "cad",
+        "name": "IngTransportes CAD",
+        "description": "Dibujo técnico 2D con grilla, snap, modo ortogonal, cotas y exportación SVG/DXF.",
+    },
 }
 
 
